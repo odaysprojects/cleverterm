@@ -26,7 +26,11 @@
       "Bash(brew services start:*)",
       "Bash(redis-cli ping:*)",
       "Bash(OPENAI_MODEL=gpt-4-turbo-preview npx ts-node:*)",
-      "Bash(OPENAI_MODEL=gpt-4-turbo-preview pnpm dev:*)"
+      "Bash(OPENAI_MODEL=gpt-4-turbo-preview pnpm dev:*)",
+      "Bash(git commit:*)",
+      "Bash(pnpm --filter @lumdeal/types build:*)",
+      "Bash(pnpm --filter @lumdeal/db build:*)",
+      "Bash(pnpm --filter @lumdeal/api build:*)"
     ],
     "deny": [],
     "ask": []

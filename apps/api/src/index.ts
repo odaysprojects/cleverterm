@@ -111,7 +111,7 @@ app.post('/documents/:documentId/process', async (request, reply) => {
     .select('delta')
     .eq('userId', userId);
 
-  const creditBalance = credits?.reduce((sum, c) => sum + c.delta, 0) || 0;
+  const creditBalance = credits?.reduce((sum: number, c: any) => sum + c.delta, 0) || 0;
 
   if (creditBalance < 1) {
     return reply.code(402).send({ error: 'Insufficient credits' });
