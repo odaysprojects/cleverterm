@@ -1,3 +1,9 @@
+import * as dotenv from 'dotenv';
+import * as path from 'path';
+
+// Load environment variables from the root .env file
+dotenv.config({ path: '/Users/odaycorp/Desktop/lumdeal/.env' });
+
 import fastify from 'fastify';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
@@ -7,6 +13,7 @@ import Redis from 'ioredis';
 import { createSupabaseServiceClient } from '@lumdeal/db';
 import { z } from 'zod';
 import type { ProcessingJobData, UploadRequest, ProcessDocumentRequest } from '@lumdeal/types';
+import { PersonaEnum, TaxonomyEnum } from '@lumdeal/types';
 
 // Initialize Fastify
 const app = fastify({
@@ -19,7 +26,9 @@ const app = fastify({
 });
 
 // Initialize Redis and BullMQ
-const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
+const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {
+  maxRetriesPerRequest: null,
+});
 const documentQueue = new Queue<ProcessingJobData>('documents', {
   connection: redis,
 });
@@ -53,16 +62,19 @@ app.get('/health', async () => {
 // ============================================
 
 // Start document processing
-app.post('/documents/:documentId/process', {
-  schema: {
-    params: z.object({
-      documentId: z.string().uuid(),
-    }),
-    body: ProcessDocumentRequest,
-  },
-}, async (request, reply) => {
-  const { documentId } = request.params;
-  const { persona, jurisdiction, userConcerns } = request.body;
+app.post('/documents/:documentId/process', async (request, reply) => {
+  const params = z.object({
+    documentId: z.string().uuid(),
+  }).parse(request.params);
+
+  const body = z.object({
+    persona: PersonaEnum,
+    jurisdiction: z.string(),
+    userConcerns: z.array(TaxonomyEnum).optional(),
+  }).parse(request.body);
+
+  const { documentId } = params;
+  const { persona, jurisdiction, userConcerns } = body;
 
   // Get authenticated user from header
   const authHeader = request.headers.authorization;
@@ -122,7 +134,7 @@ app.post('/documents/:documentId/process', {
     .single();
 
   if (reportError) {
-    app.log.error('Failed to create report:', reportError);
+    app.log.error({ error: reportError }, 'Failed to create report');
     return reply.code(500).send({ error: 'Failed to create report' });
   }
 
@@ -159,20 +171,18 @@ app.post('/documents/:documentId/process', {
       message: 'Document processing started',
     };
   } catch (error) {
-    app.log.error('Failed to queue job:', error);
+    app.log.error({ error }, 'Failed to queue job');
     return reply.code(500).send({ error: 'Failed to start processing' });
   }
 });
 
 // Get processing status
-app.get('/reports/:reportId/status', {
-  schema: {
-    params: z.object({
-      reportId: z.string().uuid(),
-    }),
-  },
-}, async (request, reply) => {
-  const { reportId } = request.params;
+app.get('/reports/:reportId/status', async (request, reply) => {
+  const params = z.object({
+    reportId: z.string().uuid(),
+  }).parse(request.params);
+
+  const { reportId } = params;
 
   // Get authenticated user from header
   const authHeader = request.headers.authorization;
@@ -217,13 +227,10 @@ app.get('/reports/:reportId/status', {
 // ============================================
 
 // Create Stripe checkout session
-app.post('/payments/checkout', {
-  schema: {
-    body: z.object({
-      packType: z.enum(['STARTER', 'BUILDER', 'PRO', 'FOUNDER_PASS']),
-    }),
-  },
-}, async (request, reply) => {
+app.post('/payments/checkout', async (request, reply) => {
+  const body = z.object({
+    packType: z.enum(['STARTER', 'BUILDER', 'PRO', 'FOUNDER_PASS']),
+  }).parse(request.body);
   // Get authenticated user from header
   const authHeader = request.headers.authorization;
   if (!authHeader?.startsWith('Bearer ')) {
@@ -240,7 +247,7 @@ app.post('/payments/checkout', {
   }
 
   const userId = authData.user.id;
-  const { packType } = request.body;
+  const { packType } = body;
 
   // TODO: Implement Stripe checkout session creation
   // This would integrate with Stripe to create a payment session

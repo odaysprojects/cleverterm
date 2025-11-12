@@ -15,7 +15,18 @@
       "Bash(pnpm add:*)",
       "Bash(git init:*)",
       "Bash(git remote add:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\n🚀 Initial Lumdeal platform - Complete frontend implementation\n\n## Core Setup\n- Monorepo structure with pnpm workspaces\n- Next.js 16 app with App Router\n- Fastify API server and BullMQ worker\n- TypeScript with Zod validation\n- Tailwind CSS v3 with custom design system\n- Supabase integration (auth, database, storage)\n\n## Frontend Pages (12 total)\n- Landing page with hero, features, testimonials\n- Dashboard with upload and analysis history  \n- Report page with full contract analysis view\n- Sample report with persona selection demo\n- Pricing page with plans and Green Guarantee\n- Lawyers directory with jurisdiction filtering\n- Settings (profile, billing, privacy, notifications)\n- FAQ with searchable categories\n- Trust & Safety with security features\n- Legal documents (terms, privacy, cookies)\n- Shared reports with password protection\n- Authentication pages with magic links\n\n## UI Components (17 total)\n- Design system components (Button, Card, etc.)\n- Report components (TaxonomySidebar, FlagSection, etc.)\n- Interactive modals (RiderComposer, NegotiationComposer)\n- ShareLinkGenerator with security options\n- Processing animations and empty states\n\n## Database Schema\n- 11 tables with RLS policies\n- User management and credits system\n- Document processing pipeline\n- Analysis results and sharing\n\n## Features\n- Green Guarantee (no charge if no issues found)\n- Persona-based analysis (Employee, Contractor, Creative)\n- Multi-jurisdiction support (US, Canada)\n- 90-second processing promise\n- Secure document handling with auto-deletion\n- Credit system with never-expiring credits\n\n## Tech Stack\n- Railway deployment ready\n- Google Cloud AI integration points\n- OpenAI GPT-4 analysis ready\n- Stripe payment integration ready\n- Postmark email service ready\n\nFrontend complete and ready for backend implementation!\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push:*)",
+      "Bash(pnpm test:google:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(node -e:*)",
+      "Bash(brew list:*)",
+      "Bash(brew install:*)",
+      "Bash(brew services start:*)",
+      "Bash(redis-cli ping:*)",
+      "Bash(OPENAI_MODEL=gpt-4-turbo-preview npx ts-node:*)",
+      "Bash(OPENAI_MODEL=gpt-4-turbo-preview pnpm dev:*)"
     ],
     "deny": [],
     "ask": []

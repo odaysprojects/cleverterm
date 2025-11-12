@@ -1,6 +1,12 @@
+import * as dotenv from 'dotenv';
+import * as path from 'path';
+
+// Load environment variables from the root .env file
+dotenv.config({ path: '/Users/odaycorp/Desktop/lumdeal/.env' });
+
 import { Worker } from 'bullmq';
 import Redis from 'ioredis';
-import { DocumentProcessorV3 } from '@google-cloud/documentai';
+import { DocumentProcessorServiceClient } from '@google-cloud/documentai';
 import { DlpServiceClient } from '@google-cloud/dlp';
 import { OpenAI } from 'openai';
 import * as crypto from 'crypto';
@@ -21,11 +27,13 @@ import type {
 // Initialize Services
 // ============================================
 
-const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
+const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {
+  maxRetriesPerRequest: null,
+});
 const supabase = createSupabaseServiceClient();
 
 // Google Document AI client
-const docAI = new DocumentProcessorV3.DocumentProcessorServiceClient({
+const docAI = new DocumentProcessorServiceClient({
   keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
 });
 
@@ -325,7 +333,7 @@ CRITICAL:
           },
         ],
         response_format: { type: 'json_object' },
-        max_tokens: parseInt(process.env.OPENAI_MAX_TOKENS_OUTPUT || '450'),
+        max_completion_tokens: parseInt(process.env.OPENAI_MAX_TOKENS_OUTPUT || '450'),
         temperature: 0.3,
       });
 
@@ -341,7 +349,7 @@ CRITICAL:
         evidenceOffsets: clause.offsets,
         rationale: analysis.normHint,
         normHint: analysis.normHint,
-        suggestedRiderType: analysis.suggestedRiderType,
+        suggestedRiderType: analysis.suggestedRiderType || undefined,
         whatItMeans: analysis.whatItMeans,
         whyItMatters: analysis.whyItMatters,
       };
@@ -446,7 +454,7 @@ async function sendCompletionEmail(userId: string, reportId: string, allGreen: b
       ${
         allGreen
           ? '<p><strong>Great news!</strong> We found no issues in your contract. The Green Guarantee has been applied - no charge for this report!</p>'
-          : '<p>We've completed analyzing your contract. View your full report to see our findings.</p>'
+          : '<p>We\'ve completed analyzing your contract. View your full report to see our findings.</p>'
       }
       <p><a href="${process.env.NEXT_PUBLIC_APP_URL}/report/${reportId}">View Your Report</a></p>
       <p>Questions? Reply to this email or visit our FAQ.</p>
