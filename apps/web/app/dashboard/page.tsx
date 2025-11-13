@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '../../lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { Button, Card, CardBody, EmptyState } from '@lumdeal/ui';
 import Link from 'next/link';
