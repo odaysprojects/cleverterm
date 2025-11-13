@@ -1,8 +1,8 @@
 import * as dotenv from 'dotenv';
-import * as path from 'path';
-
-// Load environment variables from the root .env file
-dotenv.config({ path: '/Users/odaycorp/Desktop/lumdeal/.env' });
+// Load environment variables from .env in development only
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config();
+}
 
 import { Worker } from 'bullmq';
 import Redis from 'ioredis';
@@ -32,15 +32,28 @@ const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {
 });
 const supabase = createSupabaseServiceClient();
 
-// Google Document AI client
-const docAI = new DocumentProcessorServiceClient({
-  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
-});
+// Ensure Google credentials (support base64 env on Railway)
+function ensureGoogleCredentialsFile(): string | undefined {
+  const b64 = process.env.GOOGLE_APPLICATION_CREDENTIALS_BASE64;
+  if (b64) {
+    const filePath = '/tmp/gcp_sa.json';
+    try {
+      const buf = Buffer.from(b64, 'base64');
+      require('fs').writeFileSync(filePath, buf);
+      process.env.GOOGLE_APPLICATION_CREDENTIALS = filePath;
+      return filePath;
+    } catch (e) {
+      console.error('Failed to write Google credentials file:', e);
+    }
+  }
+  return process.env.GOOGLE_APPLICATION_CREDENTIALS;
+}
 
-// Google DLP client
-const dlp = new DlpServiceClient({
-  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
-});
+ensureGoogleCredentialsFile();
+
+// Google Document AI and DLP clients (will read GOOGLE_APPLICATION_CREDENTIALS)
+const docAI = new DocumentProcessorServiceClient();
+const dlp = new DlpServiceClient();
 
 // OpenAI client
 const openai = new OpenAI({
@@ -137,13 +150,13 @@ const worker = new Worker<ProcessingJobData>(
 
       // Apply Green Guarantee if applicable
       if (allGreen) {
-        await supabase
+    await supabase
           .from('credits_ledger')
           .insert({
-            userId,
+            user_id: userId,
             delta: 1,
             reason: 'GREEN_REFUND',
-            reportId,
+            report_id: reportId,
           });
       }
 

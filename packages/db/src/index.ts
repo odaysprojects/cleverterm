@@ -99,7 +99,8 @@ export function createSupabaseClient(
 
 export function createSupabaseServiceClient(): SupabaseClient<any> {
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseServiceKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
 
   if (!supabaseUrl || !supabaseServiceKey) {
     throw new Error('Missing Supabase service configuration');
@@ -278,7 +279,7 @@ export async function deleteDocumentAndRelatedData(
     const { error: flagsError } = await supabase
       .from('flags')
       .delete()
-      .in('reportId', reportIds);
+      .in('report_id', reportIds);
 
     if (flagsError) {
       throw new DatabaseError('Failed to delete flags', flagsError.code, flagsError);
@@ -288,7 +289,7 @@ export async function deleteDocumentAndRelatedData(
     const { error: ridersError } = await supabase
       .from('riders')
       .delete()
-      .in('reportId', reportIds);
+      .in('report_id', reportIds);
 
     if (ridersError) {
       throw new DatabaseError('Failed to delete riders', ridersError.code, ridersError);

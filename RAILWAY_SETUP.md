@@ -25,7 +25,7 @@ For each service:
 #### **lumdeal-web** Service:
 - **Build Command:**
   ```bash
-  pnpm install --frozen-lockfile && pnpm --filter @lumdeal/types build && pnpm --filter @lumdeal/db build && pnpm --filter @lumdeal/ui build && pnpm --filter @lumdeal/web build
+  pnpm install --frozen-lockfile && pnpm --filter @lumdeal/types build && pnpm --filter @lumdeal/db build && pnpm --filter @lumdeal/web build
   ```
 - **Start Command:**
   ```bash
@@ -66,7 +66,8 @@ For each service:
 #### All Services Need:
 ```env
 SUPABASE_URL=your-supabase-url
-SUPABASE_SERVICE_KEY=your-service-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+# (fallback supported) SUPABASE_SERVICE_KEY=your-service-role-key
 REDIS_URL=(automatically set by Railway Redis)
 ```
 
@@ -79,7 +80,7 @@ NEXT_PUBLIC_API_URL=https://lumdeal-api.railway.app
 
 #### lumdeal-api Additionally Needs:
 ```env
-PORT=4000
+PORT=4000 # Railway provides PORT; app reads PORT or API_PORT
 NEXT_PUBLIC_APP_URL=https://lumdeal-web.railway.app
 NODE_ENV=production
 ```

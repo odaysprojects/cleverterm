@@ -1,8 +1,8 @@
 import * as dotenv from 'dotenv';
-import * as path from 'path';
-
-// Load environment variables from the root .env file
-dotenv.config({ path: '/Users/odaycorp/Desktop/lumdeal/.env' });
+// Load environment variables from .env in development only
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config();
+}
 
 import fastify from 'fastify';
 import cors from '@fastify/cors';
@@ -109,7 +109,7 @@ app.post('/documents/:documentId/process', async (request, reply) => {
   const { data: credits } = await supabase
     .from('credits_ledger')
     .select('delta')
-    .eq('userId', userId);
+    .eq('user_id', userId);
 
   const creditBalance = credits?.reduce((sum: number, c: any) => sum + c.delta, 0) || 0;
 
@@ -159,10 +159,10 @@ app.post('/documents/:documentId/process', async (request, reply) => {
     await supabase
       .from('credits_ledger')
       .insert({
-        userId,
+        user_id: userId,
         delta: -1,
         reason: 'REPORT_CHARGE',
-        reportId: report.id,
+        report_id: report.id,
       });
 
     return {
@@ -282,7 +282,7 @@ app.post('/payments/webhook', {
 
 const start = async () => {
   try {
-    const port = parseInt(process.env.API_PORT || '4000', 10);
+    const port = parseInt(process.env.PORT || process.env.API_PORT || '4000', 10);
     const host = process.env.API_HOST || '0.0.0.0';
 
     await app.listen({ port, host });
