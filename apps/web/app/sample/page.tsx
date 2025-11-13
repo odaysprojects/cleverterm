@@ -116,7 +116,7 @@ const sampleReports = {
             excerpt: 'Invoices shall be paid within forty-five (45) days of receipt.',
             excerptPage: 4,
             whatItMeans: [
-              'You'll wait 45 days to get paid after invoicing',
+              'You\'ll wait 45 days to get paid after invoicing',
               'This is longer than the standard 30 days',
               'Cash flow could be challenging'
             ],
