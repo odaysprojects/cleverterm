@@ -21,6 +21,7 @@ import {
   Card,
   type TaxonomyItem
 } from '@lumdeal/ui';
+import type { ConfidenceLevel } from '@lumdeal/types';
 
 interface SharedReport {
   id: string;
@@ -41,7 +42,7 @@ interface SharedReport {
     flags: Array<{
       title: string;
       severity: 'high' | 'medium' | 'low' | 'green';
-      confidence: 'high' | 'medium' | 'low';
+      confidence: ConfidenceLevel;
       excerpt: string;
       excerptPage: number;
       whatItMeans: string[];
@@ -111,7 +112,7 @@ export default function SharedReportPage() {
                 {
                   title: 'Fair Market Salary',
                   severity: 'green',
-                  confidence: 'high',
+                  confidence: 'HIGH',
                   excerpt: 'Employee shall receive an annual base salary of $120,000.',
                   excerptPage: 3,
                   whatItMeans: [
@@ -131,7 +132,7 @@ export default function SharedReportPage() {
                 {
                   title: 'Broad Non-Compete Restriction',
                   severity: 'high',
-                  confidence: 'high',
+                  confidence: 'HIGH',
                   excerpt: 'Employee shall not engage in any competing business within 500 miles for 3 years.',
                   excerptPage: 12,
                   whatItMeans: [
@@ -323,7 +324,6 @@ export default function SharedReportPage() {
             jurisdiction={report.jurisdiction}
             onExportPDF={() => alert('Create an account to export reports')}
             onShare={() => alert('Create an account to share your own reports')}
-            isSharedView={true}
           />
 
           {/* Shared View Notice */}
@@ -369,7 +369,6 @@ export default function SharedReportPage() {
                     onAddRider={() => alert('Create an account to generate riders')}
                     onNegotiate={() => alert('Create an account to get negotiation scripts')}
                     onTalkToLawyer={() => alert('Create an account to access lawyer directory')}
-                    isSharedView={true}
                     className="scroll-mt-24"
                   />
                 ))}

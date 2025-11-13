@@ -5,13 +5,13 @@ import { StatusDot } from './StatusDot';
 import { ConfidenceChip } from './ConfidenceChip';
 import { ExcerptCard } from './ExcerptCard';
 import { AlertCircle, FileText, ChevronDown, ChevronUp } from 'lucide-react';
-import type { AnalysisSeverity } from '@lumdeal/types';
+import type { AnalysisSeverity, ConfidenceLevel } from '@lumdeal/types';
 
 export interface FlagSectionProps {
   id: string;
   title: string;
   severity: AnalysisSeverity | 'green';
-  confidence: 'high' | 'medium' | 'low';
+  confidence: ConfidenceLevel;
   excerpt?: string;
   excerptPage?: number;
   whatItMeans: string[];

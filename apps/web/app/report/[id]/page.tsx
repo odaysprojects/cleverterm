@@ -32,7 +32,7 @@ const mockReport = {
         {
           title: 'Payment Terms',
           severity: 'green' as const,
-          confidence: 'high' as const,
+          confidence: 'HIGH' as const,
           excerpt: 'Payment shall be made within thirty (30) days of invoice submission. Late payments will incur interest at 1.5% per month.',
           excerptPage: 3,
           whatItMeans: [
@@ -54,7 +54,7 @@ const mockReport = {
         {
           title: 'Complete IP Assignment',
           severity: 'high' as const,
-          confidence: 'high' as const,
+          confidence: 'HIGH' as const,
           excerpt: 'All work product, inventions, and intellectual property created during the engagement shall become the sole and exclusive property of the Company.',
           excerptPage: 7,
           whatItMeans: [
@@ -81,7 +81,7 @@ const mockReport = {
         {
           title: 'Asymmetric Termination',
           severity: 'medium' as const,
-          confidence: 'high' as const,
+          confidence: 'HIGH' as const,
           excerpt: 'Company may terminate this agreement at any time with 7 days notice. Contractor must provide 30 days notice.',
           excerptPage: 9,
           whatItMeans: [
@@ -108,7 +108,7 @@ const mockReport = {
         {
           title: 'Standard NDA Terms',
           severity: 'green' as const,
-          confidence: 'high' as const,
+          confidence: 'HIGH' as const,
           excerpt: 'Contractor agrees to maintain confidentiality of Company information for a period of three (3) years.',
           excerptPage: 5,
           whatItMeans: [
@@ -130,7 +130,7 @@ const mockReport = {
         {
           title: 'Uncapped Liability',
           severity: 'high' as const,
-          confidence: 'medium' as const,
+          confidence: 'MED' as const,
           excerpt: 'Contractor shall indemnify and hold harmless Company from any and all claims, damages, losses, and expenses.',
           excerptPage: 11,
           whatItMeans: [
@@ -158,7 +158,7 @@ const mockReport = {
         {
           title: 'Broad Non-Compete',
           severity: 'medium' as const,
-          confidence: 'high' as const,
+          confidence: 'HIGH' as const,
           excerpt: 'Contractor agrees not to provide services to any competitor for 12 months after termination.',
           excerptPage: 13,
           whatItMeans: [
@@ -186,7 +186,7 @@ const mockReport = {
         {
           title: 'Reasonable Arbitration',
           severity: 'green' as const,
-          confidence: 'high' as const,
+          confidence: 'HIGH' as const,
           excerpt: 'Disputes shall be resolved through binding arbitration under JAMS rules, with costs split equally.',
           excerptPage: 15,
           whatItMeans: [

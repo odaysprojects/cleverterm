@@ -15,6 +15,7 @@ interface ReportHeaderProps {
   onExportPDF?: () => void;
   onShare?: () => void;
   className?: string;
+  isSharedView?: boolean;
 }
 
 export function ReportHeader({

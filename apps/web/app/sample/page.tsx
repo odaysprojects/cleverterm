@@ -29,7 +29,7 @@ const sampleReports = {
           {
             title: 'Competitive Salary & Benefits',
             severity: 'green' as const,
-            confidence: 'high' as const,
+            confidence: 'HIGH' as const,
             excerpt: 'Employee shall receive an annual base salary of $120,000, subject to annual review. Health, dental, and vision insurance provided.',
             excerptPage: 2,
             whatItMeans: [
@@ -37,7 +37,8 @@ const sampleReports = {
               'Full benefits package included',
               'Annual review clause ensures potential for raises'
             ],
-            whatsTypical: 'This compensation package is in line with industry standards for this role and location.'
+            whatsTypical: 'This compensation package is in line with industry standards for this role and location.',
+            recommendations: []
           }
         ]
       },
@@ -50,7 +51,7 @@ const sampleReports = {
           {
             title: 'Long Vesting Period',
             severity: 'medium' as const,
-            confidence: 'high' as const,
+            confidence: 'HIGH' as const,
             excerpt: 'Options shall vest over a four-year period with a one-year cliff.',
             excerptPage: 5,
             whatItMeans: [
@@ -76,7 +77,7 @@ const sampleReports = {
           {
             title: 'Broad Non-Compete Clause',
             severity: 'high' as const,
-            confidence: 'medium' as const,
+            confidence: 'MED' as const,
             excerpt: 'Employee agrees not to work for any competitor within 100 miles for 2 years after termination.',
             excerptPage: 8,
             whatItMeans: [
@@ -112,7 +113,7 @@ const sampleReports = {
           {
             title: 'Net 45 Payment Terms',
             severity: 'medium' as const,
-            confidence: 'high' as const,
+            confidence: 'HIGH' as const,
             excerpt: 'Invoices shall be paid within forty-five (45) days of receipt.',
             excerptPage: 4,
             whatItMeans: [
@@ -138,7 +139,7 @@ const sampleReports = {
           {
             title: 'No Portfolio Rights',
             severity: 'high' as const,
-            confidence: 'high' as const,
+            confidence: 'HIGH' as const,
             excerpt: 'All work shall be confidential. Contractor may not display, distribute, or reference work in portfolio.',
             excerptPage: 9,
             whatItMeans: [
@@ -174,7 +175,7 @@ const sampleReports = {
           {
             title: 'Perpetual Worldwide Usage',
             severity: 'high' as const,
-            confidence: 'high' as const,
+            confidence: 'HIGH' as const,
             excerpt: 'Studio shall have unlimited, perpetual, worldwide rights to use performance in all media.',
             excerptPage: 6,
             whatItMeans: [
@@ -202,7 +203,7 @@ const sampleReports = {
           {
             title: 'Conflicting Work Restrictions',
             severity: 'medium' as const,
-            confidence: 'high' as const,
+            confidence: 'HIGH' as const,
             excerpt: 'Talent shall not appear in competing productions for 6 months after release.',
             excerptPage: 11,
             whatItMeans: [
