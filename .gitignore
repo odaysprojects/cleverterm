@@ -60,4 +60,4 @@ lerna-debug.log*
 .vercel
 
 # Railway
-.railway/
+.railway/.claude/settings.local.json
