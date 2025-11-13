@@ -14,7 +14,7 @@ interface Report {
   allGreenFlag: boolean;
   documents: {
     fileName: string;
-  };
+  }[];
 }
 
 interface ReportsListProps {
@@ -68,7 +68,7 @@ export default function ReportsList({ reports }: ReportsListProps) {
                       <StatusDot status={scoreStatus} size="lg" />
                       <div>
                         <h3 className="font-medium text-gray-900">
-                          {report.documents.fileName}
+                          {report.documents?.[0]?.fileName || 'Untitled Document'}
                         </h3>
                         <div className="flex items-center space-x-4 mt-1 text-sm text-gray-500">
                           <span>{formatDate(report.createdAt)}</span>
