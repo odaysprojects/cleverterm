@@ -1,0 +1,5 @@
+[phases.setup]
+nixPkgs = ["nodejs_18", "pnpm"]
+
+[phases.install]
+cmds = ["echo 'Skipping auto-install - handled by railway.json build command'"]
