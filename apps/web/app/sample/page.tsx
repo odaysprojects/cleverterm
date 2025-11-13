@@ -54,7 +54,7 @@ const sampleReports = {
             excerpt: 'Options shall vest over a four-year period with a one-year cliff.',
             excerptPage: 5,
             whatItMeans: [
-              'You won't own any stock options for the first year',
+              'You won\'t own any stock options for the first year',
               'Full vesting takes 4 years',
               'If you leave before 1 year, you get nothing'
             ],

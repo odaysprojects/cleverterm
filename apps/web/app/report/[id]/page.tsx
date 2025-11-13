@@ -36,7 +36,7 @@ const mockReport = {
           excerpt: 'Payment shall be made within thirty (30) days of invoice submission. Late payments will incur interest at 1.5% per month.',
           excerptPage: 3,
           whatItMeans: [
-            'You'll be paid within 30 days of invoicing',
+            'You\'ll be paid within 30 days of invoicing',
             'Late payment penalties are reasonable and standard',
             'Interest rate is typical for business contracts'
           ],

@@ -36,7 +36,7 @@ const lawyerResources: LawyerResource[] = [
     name: 'Law Society of British Columbia - Lawyer Referral Service',
     type: 'bar-association',
     jurisdiction: ['CA-BC'],
-    description: 'Get a 30-minute consultation with a lawyer for $25 + tax. They'll help you understand your rights and options.',
+    description: 'Get a 30-minute consultation with a lawyer for $25 + tax. They\'ll help you understand your rights and options.',
     website: 'https://www.lawsociety.bc.ca/lrs',
     phone: '604-687-3221',
     cost: 'low-cost',
