@@ -1,0 +1,13 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "NIXPACKS",
+    "buildCommand": "pnpm install --frozen-lockfile && pnpm --filter @cleverterm/types build && pnpm --filter @cleverterm/db build && pnpm --filter @cleverterm/api build"
+  },
+  "deploy": {
+    "startCommand": "pnpm --filter @cleverterm/api start",
+    "numReplicas": 1,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}
