@@ -64,7 +64,7 @@ cleverterm/
 
 ```bash
 # Clone and install
-git clone https://github.com/yourusername/cleverterm.git
+git clone https://github.com/SYFT8/cleverterm.git
 cd cleverterm
 pnpm install
 
@@ -133,6 +133,30 @@ See [`.env.example`](.env.example) for all required environment variables. Key s
 - **Redis**: Job queue for document processing
 - **Postmark**: Transactional emails
 - **Stripe**: Payment processing
+
+## Current Status
+
+This is a **working beta** with some features still in development.
+
+### Working ✅
+- Document upload and OCR processing
+- Full analysis pipeline (OCR → PII redaction → LLM → scoring)
+- Report display with Red/Yellow/Green flags
+- Credit system with Green Guarantee refunds
+- iOS app with on-device OCR
+- Authentication (magic links, email/password)
+
+### In Development 🚧
+- **Rider generation** - UI exists, backend not connected
+- **Negotiation scripts** - UI exists, backend not connected
+- **PDF export** - Placeholder only
+- **Share links** - UI exists, token system not complete
+- **Stripe payments** - Schema ready, integration pending
+- **Document auto-deletion cron** - Not yet scheduled
+
+### Looking for Contributors
+These features need implementation - great first issues for contributors!
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to help.
 
 ## Contributing
 
