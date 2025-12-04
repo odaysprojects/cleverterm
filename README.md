@@ -35,7 +35,7 @@ CleverTerm analyzes contracts in ~90 seconds, identifies red/yellow/green flags,
 | Storage | Supabase Storage (presigned URLs) |
 | OCR | Google Document AI (server), Vision framework (iOS) |
 | PII Redaction | Google Cloud DLP |
-| LLM Analysis | OpenAI GPT-4o |
+| LLM Analysis | OpenAI GPT |
 | Email | Postmark |
 | Payments | Stripe |
 
