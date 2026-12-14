@@ -15,7 +15,7 @@ CleverTerm analyzes contracts in ~90 seconds, identifies red/yellow/green flags,
 
 ### Key Features
 
-- **Privacy-First**: No training on user files, automatic deletion, PII redaction before AI processing
+- **Prototype status**: Use fictional documents only. Scheduled deletion has not been verified. Review storage and retention before using confidential material.
 - **Green Guarantee**: No charge if no issues found in your contract
 - **Educational Focus**: Provides information, not legal advice (UPL-safe)
 - **Fast Analysis**: ~90 second processing time
@@ -111,7 +111,7 @@ Report Generation → Credit Processing → Notification
 - Row Level Security (RLS) on all user tables
 - PII redaction before any AI processing
 - Presigned URLs with 5-minute TTL
-- Automatic document deletion
+- Document retention needs verification. The deletion job is not scheduled.
 - No training on user data
 
 ## API Endpoints
